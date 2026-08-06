@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 210 11% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+
+    /* Quebec Government Blue */
+    --primary: 205 92% 31%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 205 92% 25%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 210 11% 15%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 210 11% 15%;
+
+    /* Warning yellow for alerts */
+    --warning: 46 100% 59%;
+    --warning-foreground: 210 11% 15%;
+    --warning-light: 46 100% 95%;
+
+    /* Success green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 76% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --input-border: 210 14% 83%;
+    --ring: 205 92% 31%;
+
+    --radius: 4px;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 205 92% 31%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 205 92% 25%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --warning: 46 100% 59%;
+    --warning-foreground: 210 11% 15%;
+    --warning-light: 46 100% 20%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 76% 20%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --input-border: 217 33% 25%;
+    --ring: 212 27% 84%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  /* Custom RAMQ app wrapper - high specificity for Bootstrap override */
+  .custom-ramq-app,
+  .custom-ramq-app * {
+    box-sizing: border-box !important;
+  }
+
+  .custom-ramq-app *:not(.btn):not(.form-control):not(.form-select) {
+    @apply border-border;
+  }
+
+  body.custom-ramq-body,
+  .custom-ramq-app {
+    @apply bg-background text-foreground;
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  /* Override Bootstrap button defaults within RAMQ app */
+  .custom-ramq-app .custom-btn {
+    @apply rounded-md font-medium transition-colors;
+  }
+
+  .custom-ramq-app .custom-btn-primary {
+    background-color: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    border-color: hsl(var(--primary)) !important;
+  }
+
+  .custom-ramq-app .custom-btn-primary:hover {
+    background-color: hsl(var(--primary-hover)) !important;
+  }
+
+  /* Override Bootstrap form controls within RAMQ app */
+  .custom-ramq-app .custom-input,
+  .custom-ramq-app .custom-select {
+    background-color: hsl(var(--background)) !important;
+    border-color: hsl(var(--input-border)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .custom-ramq-app .custom-input:focus,
+  .custom-ramq-app .custom-select:focus {
+    border-color: hsl(var(--ring)) !important;
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2) !important;
+    outline: none !important;
+  }
+
+  /* Override Bootstrap card within RAMQ app */
+  .custom-ramq-app .custom-card {
+    background-color: hsl(var(--card)) !important;
+    border-color: hsl(var(--border)) !important;
+    border-radius: var(--radius) !important;
+  }
+
+  /* Override Bootstrap alerts within RAMQ app */
+  .custom-ramq-app .custom-alert-warning {
+    background-color: hsl(var(--warning-light)) !important;
+    border-color: hsl(var(--warning)) !important;
+    color: hsl(var(--warning-foreground)) !important;
+  }
+
+  .custom-ramq-app .custom-alert-success {
+    background-color: hsl(var(--success-light)) !important;
+    border-color: hsl(var(--success)) !important;
+    color: hsl(var(--success-foreground)) !important;
+  }
+
+  .custom-ramq-app .custom-alert-danger {
+    background-color: hsl(var(--destructive) / 0.1) !important;
+    border-color: hsl(var(--destructive)) !important;
+    color: hsl(var(--destructive)) !important;
+  }
+
+  /* Power Pages CSS Override - Force React styles to take precedence over portalbasictheme.css */
+  #root h1,
+  #root h2,
+  #root h3,
+  #root h4,
+  #root h5,
+  #root h6 {
+    color: inherit !important;
+    font-family: inherit !important;
+  }
+
+  #root p {
+    color: inherit !important;
+    font-family: inherit !important;
+  }
+
+  /* Override Bootstrap link hover styles - but exclude button-styled links */
+  #root a:not([class*="bg-"]):focus,
+  #root a:not([class*="bg-"]):hover {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Force no text-decoration on button-styled links */
+  #root a[class*="bg-primary"],
+  #root a[class*="bg-secondary"],
+  #root a[class*="bg-destructive"] {
+    text-decoration: none !important;
+  }
+
+  #root a[class*="bg-primary"]:hover,
+  #root a[class*="bg-primary"]:focus,
+  #root a[class*="bg-secondary"]:hover,
+  #root a[class*="bg-secondary"]:focus,
+  #root a[class*="bg-destructive"]:hover,
+  #root a[class*="bg-destructive"]:focus {
+    text-decoration: none !important;
+  }
+}

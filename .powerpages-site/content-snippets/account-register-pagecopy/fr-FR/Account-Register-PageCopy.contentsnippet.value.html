@@ -1,0 +1,306 @@
+<script>
+(function() {
+  'use strict';
+
+  function initializeRegisterCustomization() {
+    // Hide the navigation tabs
+    const navTabs = document.querySelector('.nav.nav-tabs.nav-account');
+    if (navTabs) {
+      navTabs.style.display = 'none';
+    }
+
+    // Hide the external registration column (Microsoft Entra ID)
+    const externalRegisterColumn = document.querySelector('.col-lg-6:has(#ContentContainer_MainContent_MainContent_ExternalLogin)');
+    if (externalRegisterColumn) {
+      externalRegisterColumn.style.display = 'none';
+    }
+
+    // Center the local registration form by making it full width
+    const localRegisterColumn = document.querySelector('.col-lg-6:has(#ContentContainer_MainContent_MainContent_LocalLogin)');
+    if (localRegisterColumn) {
+      localRegisterColumn.classList.remove('col-lg-6');
+      localRegisterColumn.classList.add('col-md-8', 'col-lg-6', 'mx-auto');
+    }
+
+    // Update French text labels
+    const heading = document.querySelector('#ContentContainer_MainContent_MainContent_RegisterLocalFormHeading .xrm-attribute-value');
+    if (heading) {
+      heading.textContent = 'Créer un compte';
+    }
+
+    const emailLabel = document.querySelector('#ContentContainer_MainContent_MainContent_EmailLabel .xrm-attribute-value');
+    if (emailLabel) {
+      emailLabel.textContent = 'Adresse courriel';
+    }
+
+    const usernameLabel = document.querySelector('#ContentContainer_MainContent_MainContent_UsernameLabel .xrm-attribute-value');
+    if (usernameLabel) {
+      usernameLabel.textContent = 'Nom d\'utilisateur';
+    }
+
+    const passwordLabel = document.querySelector('#ContentContainer_MainContent_MainContent_PasswordLabel .xrm-attribute-value');
+    if (passwordLabel) {
+      passwordLabel.textContent = 'Mot de passe';
+    }
+
+    const confirmPasswordLabel = document.querySelector('#ContentContainer_MainContent_MainContent_ConfirmPasswordLabel .xrm-attribute-value');
+    if (confirmPasswordLabel) {
+      confirmPasswordLabel.textContent = 'Confirmer le mot de passe';
+    }
+
+    const submitButton = document.querySelector('#SubmitButton');
+    if (submitButton) {
+      submitButton.textContent = 'Créer mon compte';
+      submitButton.title = 'Créer mon compte';
+    }
+
+    // Populate username field with the email address
+    const emailInput = document.getElementById('EmailTextBox');
+    const usernameInput = document.getElementById('UserNameTextBox');
+
+    if (emailInput && usernameInput) {
+      // If username is empty, set it to email initially
+      if (!usernameInput.value) {
+        usernameInput.value = emailInput.value;
+      }
+
+      // Keep username in sync as user types the email
+      emailInput.addEventListener('input', function () {
+        usernameInput.value = emailInput.value;
+      });
+
+      emailInput.addEventListener('blur', function () {
+        if (!usernameInput.value) {
+          usernameInput.value = emailInput.value;
+        }
+      });
+    }
+
+    // === REDIRECT TO HOME AFTER SUCCESSFUL FORM SUBMISSION ===
+    const submitBtn = document.querySelector('#SubmitButton');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function(e) {
+        // Listen for successful form submission (blockUI + no validation errors)
+        $(document).ajaxComplete(function(event, xhr, settings) {
+          // Check if this was our registration form POST
+          if (settings.url.includes('Register')) {
+            // Small delay to let success processing complete
+            setTimeout(() => {
+              window.location.replace('/');
+            }, 1000);
+          }
+        });
+      });
+    }
+
+    // Also check on page load (in case of direct navigation to post-reg page)
+    function checkPostRegistrationRedirect() {
+      const currentUrl = window.location.href;
+      const path = window.location.pathname;
+      
+      if (
+        path.includes('/Profile/') ||
+        (path.includes('/Register/') && document.querySelector('.alert.alert-success'))
+      ) {
+        setTimeout(() => {
+          window.location.replace('/');
+        }, 500);
+      }
+    }
+    checkPostRegistrationRedirect();
+    // === END REDIRECT LOGIC ===
+
+    // Apply Quebec government styling
+    const style = document.createElement('style');
+    style.textContent = `
+      /* Main container styling */
+      #content-container {
+        background-color: #f5f5f5;
+        min-height: 100vh;
+        padding: 3rem 0;
+      }
+
+.row {
+padding-left: 0;
+}
+
+label.col-form-label.required {
+    word-break: break-word;
+}
+
+      /* Form container - matches Quebec government design */
+      .portal-form {
+        max-width: 100%;
+        margin: 0;
+        padding: 2.5rem;
+        background: #ffffff;
+        border-radius: 0;
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+      }
+
+      /* Heading styling - clean underline like reference */
+      .login-heading-section {
+        color: #333333;
+        font-weight: 600;
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 3px solid hsl(205, 92%, 31%);
+        display: block;
+        width: 100%;
+      }
+
+      /* Label styling */
+      .portal-form label {
+        color: #333333;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Remove the asterisk from required fields */
+      .portal-form label.required::after {
+        display: none;
+      }
+
+      /* Input field styling */
+      .portal-form .form-control,
+      .portal-form input[type="text"],
+      .portal-form input[type="password"] {
+        border: 1px solid #d0d0d0;
+        border-radius: 0;
+        padding: 0.75rem;
+        font-size: 1rem;
+        background-color: #f9f9f9;
+        transition: all 0.2s;
+      }
+
+      .portal-form .form-control:focus,
+      .portal-form input[type="text"]:focus,
+      .portal-form input[type="password"]:focus {
+        border-color: hsl(205, 92%, 31%);
+        outline: none;
+        box-shadow: 0 0 0 3px hsla(205, 92%, 31%, 0.15);
+        background-color: #ffffff;
+      }
+
+      /* CAPTCHA styling */
+      .RadCaptcha {
+        margin-bottom: 1rem;
+      }
+
+      .RadCaptcha img {
+        border: 1px solid #d0d0d0;
+        margin-bottom: 0.5rem;
+      }
+
+      .RadCaptcha input[type="text"] {
+        width: 100%;
+        border: 1px solid #d0d0d0;
+        border-radius: 0;
+        padding: 0.75rem;
+        font-size: 1rem;
+        background-color: #f9f9f9;
+        margin-top: 0.5rem;
+      }
+
+      .RadCaptcha input[type="text"]:focus {
+        border-color: hsl(205, 92%, 31%);
+        outline: none;
+        box-shadow: 0 0 0 3px hsla(205, 92%, 31%, 0.15);
+        background-color: #ffffff;
+      }
+
+      .RadCaptcha label {
+        font-weight: 400;
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        display: block;
+      }
+
+      .RadCaptcha a {
+        color: hsl(205, 92%, 31%);
+        text-decoration: none;
+        font-size: 0.875rem;
+        margin-right: 1rem;
+      }
+
+      .RadCaptcha a:hover {
+        text-decoration: underline;
+      }
+
+      /* Primary button styling - Quebec government blue */
+      #SubmitButton {
+        background-color: hsl(205, 92%, 31%);
+        border: none;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        border-radius: 0;
+        font-size: 1rem;
+        transition: background-color 0.2s;
+        width: 100%;
+      }
+
+      #SubmitButton:hover {
+        background-color: hsl(205, 92%, 25%);
+      }
+
+      /* Error message styling */
+      .alert-danger,
+      .validation-summary-errors {
+        background-color: #fef3f2;
+        border: 1px solid #e74c3c;
+        border-radius: 0;
+        color: #c0392b;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Row adjustments for better spacing */
+      .portal-form .row.mb-3 {
+        margin-bottom: 1.5rem !important;
+      }
+
+      /* Adjust column layout for cleaner look */
+      .portal-form .col-md-4 {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Button container */
+      .portal-form .offset-md-4.col-md-8 {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      /* Hide external login section if it wasn't caught by the column hide */
+      #ContentContainer_MainContent_MainContent_ExternalLogin {
+        display: none;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .portal-form {
+          padding: 1.5rem;
+        }
+
+        .login-heading-section {
+          font-size: 1.25rem;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  // Execute when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeRegisterCustomization);
+  } else {
+    initializeRegisterCustomization();
+  }
+})();
+
+
+
+</script>

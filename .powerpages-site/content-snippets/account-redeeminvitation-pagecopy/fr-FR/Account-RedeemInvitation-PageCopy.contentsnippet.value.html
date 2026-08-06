@@ -1,0 +1,25 @@
+<script>
+$(document).ready(function() {
+    // Hide EVERYTHING instantly to prevent flash
+    $("#content").hide();
+    
+    // Uncheck/hide existing account checkbox (redundant but safe)
+    $("#RedeemByLogin").prop("checked", false).closest(".checkbox").hide();
+    
+    // Validate code field is filled
+    if ($("#InvitationCode").val().trim() !== "") {
+        setTimeout(function() {
+            // Trigger submit (shows blockUI spinner naturally)
+            $("#submit-redeem-invitation").trigger("click");
+        }, 100); // Minimal delay for DOM readiness
+    } else {
+        // Fallback: show if no code (edge case)
+        $("#content").show();
+    }
+});
+</script>
+
+<style>
+/* Emergency CSS hide in case JS delayed */
+#content { visibility: hidden !important; }
+</style>

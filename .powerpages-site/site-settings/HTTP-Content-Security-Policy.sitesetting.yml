@@ -1,0 +1,3 @@
+id: cd54c04e-b925-4ad0-962f-7c4b18c2308b
+name: HTTP/Content-Security-Policy
+value: connect-src directline.botframework.com *.botframework.com *.cognitiveservices.azure.com;script-src 'self' oc-cdn-public.azureedge.net ocprodpubliccangs.blob.core.windows.net cdn.botframework.com

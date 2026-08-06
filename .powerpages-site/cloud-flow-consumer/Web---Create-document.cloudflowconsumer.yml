@@ -1,0 +1,9 @@
+adx_CloudFlowConsumer_adx_webrole:
+- bd4ce536-ff2e-4e2a-93ae-d810900494b5
+- fcc81bfa-3f4b-4df0-988e-a8ae630a42f1
+flowapiurl: /_api/cloudflow/v1.0/trigger/4785938d-fdd4-f011-8543-7ced8ddfd253
+flowtriggerurl: ''
+id: 0c2b20b7-07d5-f011-8543-000d3ae9a71c
+metadata: ''
+name: Web - Create document
+processid: 4785938d-fdd4-f011-8543-7ced8ddfd253

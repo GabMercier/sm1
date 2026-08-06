@@ -1,0 +1,5 @@
+id: 45dd776f-2e3d-4228-8f42-8069c4751184
+name: HTTP/Access-Control-Allow-Origin
+statecode: 1
+statuscode: 2
+value: '*'

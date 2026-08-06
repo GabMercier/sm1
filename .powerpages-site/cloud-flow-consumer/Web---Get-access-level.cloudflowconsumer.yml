@@ -1,0 +1,8 @@
+adx_CloudFlowConsumer_adx_webrole:
+- fcc81bfa-3f4b-4df0-988e-a8ae630a42f1
+flowapiurl: /_api/cloudflow/v1.0/trigger/8a64c529-2de0-f011-8406-000d3ae9a534
+flowtriggerurl: ''
+id: 665f0ef2-44e0-f011-8406-000d3ae9a534
+metadata: ''
+name: Web - Get access level
+processid: 8a64c529-2de0-f011-8406-000d3ae9a534

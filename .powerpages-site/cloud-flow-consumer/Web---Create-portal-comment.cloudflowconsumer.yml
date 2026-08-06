@@ -1,0 +1,9 @@
+adx_CloudFlowConsumer_adx_webrole:
+- bd4ce536-ff2e-4e2a-93ae-d810900494b5
+- fcc81bfa-3f4b-4df0-988e-a8ae630a42f1
+flowapiurl: /_api/cloudflow/v1.0/trigger/2bf14f66-a1da-f011-8406-000d3ae9a71c
+flowtriggerurl: ''
+id: 29d92391-a1da-f011-8406-7ced8ddfd253
+metadata: ''
+name: Web - Create portal comment
+processid: 2bf14f66-a1da-f011-8406-000d3ae9a71c

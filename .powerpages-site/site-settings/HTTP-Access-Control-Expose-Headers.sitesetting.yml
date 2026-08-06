@@ -1,0 +1,5 @@
+id: 5728b756-1b3b-429b-b537-dce1e888a62b
+name: HTTP/Access-Control-Expose-Headers
+statecode: 1
+statuscode: 2
+value: '*'

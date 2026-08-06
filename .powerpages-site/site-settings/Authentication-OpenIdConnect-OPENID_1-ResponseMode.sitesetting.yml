@@ -1,0 +1,3 @@
+id: 0eab8781-30b6-489d-8a5d-4c093d42517d
+name: Authentication/OpenIdConnect/OPENID_1/ResponseMode
+value: form_post

@@ -1,0 +1,8 @@
+adx_CloudFlowConsumer_adx_webrole:
+- fcc81bfa-3f4b-4df0-988e-a8ae630a42f1
+flowapiurl: /_api/cloudflow/v1.0/trigger/81e515cc-8cce-f011-8543-7c1e5254a652
+flowtriggerurl: ''
+id: 22d189fb-94cf-f011-8543-7c1e5254a652
+metadata: ''
+name: Web - Inscription
+processid: 81e515cc-8cce-f011-8543-7c1e5254a652

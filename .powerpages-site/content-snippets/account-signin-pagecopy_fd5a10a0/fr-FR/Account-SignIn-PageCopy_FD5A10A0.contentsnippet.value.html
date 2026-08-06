@@ -1,0 +1,265 @@
+<script>
+(function() {
+  'use strict';
+
+  function initializeLoginCustomization() {
+    // Hide tabs
+    const navTabs = document.querySelector('.nav.nav-tabs.nav-account');
+    if (navTabs) navTabs.style.display = 'none';
+
+    // Hide the external column initially
+    const externalLoginColumn = document.querySelector('.col-md-6:has(#external-login-heading)');
+    if (externalLoginColumn) externalLoginColumn.style.display = 'none';
+
+    // Center the local login column
+    const localLoginColumn = document.querySelector('.col-md-6:has(#local-login-heading)');
+    if (localLoginColumn) {
+      localLoginColumn.classList.remove('col-md-6');
+      localLoginColumn.classList.add('col-md-8', 'col-lg-6', 'mx-auto');
+    }
+
+    // Update main heading
+    const heading = document.querySelector('#local-login-heading .xrm-attribute-value-encoded, #local-login-heading .xrm-attribute-value');
+    if (heading) heading.textContent = 'Authentification';
+
+    // Create level selector
+    const portalForm = document.querySelector('.portal-form');
+    if (portalForm) {
+      // Avoid double-inserting if snippet is re-rendered
+      if (!portalForm.querySelector('.level-selector')) {
+        const levelSelector = document.createElement('div');
+        levelSelector.className = 'level-selector';
+        levelSelector.innerHTML = `
+          <div class="level-toggle">
+            <button type="button" class="level-button active" data-level="loa1">
+              <span class="level-label">Compte invité</span>
+              <span class="level-description">Avant votre arrivée au Québec</span>
+            </button>
+            <button type="button" class="level-button" data-level="loa2">
+              <span class="level-label">Authentification forte</span>
+              <span class="level-description">Après vérification sur place</span>
+            </button>
+          </div>
+
+          <div id="loa2-panel" style="display:none;">
+            <div class="row mb-3" id="loa2-email-row">
+              <label class="col-md-4 col-form-label fw-bold" for="loa2-email">
+                <span class="xrm-attribute-value">Adresse courriel</span>
+              </label>
+              <div class="col-md-8">
+                <input id="loa2-email" type="email" class="form-control" autocomplete="email" />
+              </div>
+            </div>
+
+            <button type="button" id="loa2-validate">Valider et continuer</button>
+            <div id="loa2-message" style="margin-top:0.75rem;"></div>
+          </div>
+        `;
+
+        // Insert after heading if possible, else before first row
+        const firstRow = portalForm.querySelector('.row');
+        if (firstRow) portalForm.insertBefore(levelSelector, firstRow);
+        else portalForm.appendChild(levelSelector);
+      }
+    }
+
+    // Update field labels (best-effort)
+    const usernameLabel = document.querySelector('label[for="Username"] .xrm-attribute-value-encoded, label[for="Username"] .xrm-attribute-value');
+    if (usernameLabel) usernameLabel.textContent = 'Adresse courriel';
+
+    const passwordLabel = document.querySelector('label[for="PasswordValue"] .xrm-attribute-value-encoded, label[for="PasswordValue"] .xrm-attribute-value');
+    if (passwordLabel) passwordLabel.textContent = 'Mot de passe';
+
+    const rememberMeLabel = document.querySelector('label[for="RememberMe"] .xrm-attribute-value-encoded, label[for="RememberMe"] .xrm-attribute-value');
+    if (rememberMeLabel) rememberMeLabel.textContent = 'Se souvenir de moi';
+
+    const signInButton = document.querySelector('#submit-signin-local');
+    if (signInButton) {
+      signInButton.textContent = 'Se connecter';
+      signInButton.title = 'Se connecter';
+    }
+
+    const forgotPasswordLink = document.querySelector('a[href*="/ForgotPassword"]');
+    if (forgotPasswordLink) forgotPasswordLink.textContent = 'Mot de passe oublié?';
+
+    // Helpers
+    function setLoa2Message(text, kind) {
+      const el = document.getElementById('loa2-message');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = kind || '';
+    }
+
+    function coerceToBool(v) {
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'string') {
+        const s = v.trim().toLowerCase();
+        if (s === 'true') return true;
+        if (s === 'false') return false;
+      }
+      return !!v;
+    }
+
+    // IMPORTANT FIX:
+    // Only treat the *local login* rows as hide/show targets.
+    // Do NOT query ".portal-form .row" globally because LOA2 email is also a ".row".
+    const localRows = [
+      document.querySelector('.row.mb-3:has(#Username)'),
+      document.querySelector('.row.mb-3:has(#PasswordValue)'),
+      document.querySelector('.row.mb-3:has(#RememberMe)'),
+      document.querySelector('.row.mb-3:has(#submit-signin-local)')
+    ].filter(Boolean);
+
+    const levelButtons = document.querySelectorAll('.level-button');
+    const loa2Panel = document.getElementById('loa2-panel');
+    const loa2EmailRow = document.getElementById('loa2-email-row');
+
+    function showLoa1() {
+      localRows.forEach(r => r.style.display = '');
+      if (loa2Panel) loa2Panel.style.display = 'none';
+      setLoa2Message('', '');
+    }
+
+    function showLoa2() {
+      localRows.forEach(r => r.style.display = 'none');
+      if (loa2Panel) loa2Panel.style.display = '';
+      // Ensure LOA2 email row is always visible
+      if (loa2EmailRow) loa2EmailRow.style.display = '';
+      setLoa2Message('', '');
+      const email = document.getElementById('loa2-email');
+      if (email) email.focus();
+    }
+
+    levelButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const level = this.getAttribute('data-level');
+        levelButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+
+        if (level === 'loa1') showLoa1();
+        else showLoa2();
+      });
+    });
+
+    // LOA2 validate -> call flow -> redirect only if arrive true
+    const loa2ValidateButton = document.getElementById('loa2-validate');
+    if (loa2ValidateButton) {
+      loa2ValidateButton.addEventListener('click', function() {
+        const email = (document.getElementById('loa2-email')?.value || '').trim();
+        if (!email) {
+          setLoa2Message('Veuillez saisir une adresse courriel.', 'loa2-error');
+          return;
+        }
+
+        loa2ValidateButton.disabled = true;
+        loa2ValidateButton.textContent = 'Vérification...';
+        setLoa2Message('Vérification en cours...', 'loa2-info');
+
+        const flowUrl = '/_api/cloudflow/v1.0/trigger/8a64c529-2de0-f011-8406-000d3ae9a534'; // [web:11]
+        const externalRedirectUrl =
+          '/fr-FR/Account/Login/ExternalLogin?provider=https://RAMQPrototypePortail.ciamlogin.com/133f6948-b87e-4121-a167-7194edab65cd/';
+
+        if (!window.shell || !shell.ajaxSafePost) {
+          loa2ValidateButton.disabled = false;
+          loa2ValidateButton.textContent = 'Valider et continuer';
+          setLoa2Message("Impossible d'appeler le service de vérification.", 'loa2-error');
+          return;
+        }
+
+        shell.ajaxSafePost({
+          type: 'POST',
+          url: flowUrl,
+          data: { eventData: JSON.stringify({ email: email }) }
+        })
+        .done(function(response) {
+          let payload = response;
+          try { payload = JSON.parse(response); } catch (e) {}
+
+          const arrive = coerceToBool(payload && payload.arrive); // handles "False"/"True" strings [conversation_history:1]
+
+          if (arrive) {
+            setLoa2Message('Redirection vers le service sécurisé...', 'loa2-success');
+            window.location.href = externalRedirectUrl;
+            return;
+          }
+
+          setLoa2Message("Votre compte n'est pas admissible à l'authentification forte pour le moment.", 'loa2-error');
+          loa2ValidateButton.disabled = false;
+          loa2ValidateButton.textContent = 'Valider et continuer';
+        })
+        .fail(function() {
+          setLoa2Message("Impossible de contacter le service de vérification. Veuillez réessayer.", 'loa2-error');
+          loa2ValidateButton.disabled = false;
+          loa2ValidateButton.textContent = 'Valider et continuer';
+        });
+      });
+    }
+
+    // Styling
+    const style = document.createElement('style');
+    style.textContent = `
+      #content-container { background-color:#f5f5f5; min-height:100vh; padding:3rem 0; }
+      .portal-form { max-width:100%; margin:0; padding:2.5rem; background:#fff; border-radius:0; box-shadow:none; border:1px solid #e0e0e0; }
+
+      #local-login-heading { color:#333; font-weight:600; font-size:1.5rem; margin-bottom:2rem; padding-bottom:0.75rem; border-bottom:3px solid hsl(205,92%,31%); display:block; width:100%; }
+
+      .level-selector { margin-bottom:2rem; }
+      .level-toggle { display:flex; gap:1rem; margin-bottom:1rem; }
+
+      .level-button { flex:1; background:#f9f9f9; border:2px solid #d0d0d0; padding:1.25rem 1rem; cursor:pointer; transition:all 0.2s; text-align:center; border-radius:0; }
+      .level-button:hover { background:#fff; border-color:hsl(205,92%,31%); }
+      .level-button.active { background:#fff; border-color:hsl(205,92%,31%); border-width:3px; box-shadow:0 0 0 3px hsla(205,92%,31%,0.15); }
+
+      .level-label { display:block; font-weight:600; font-size:1.1rem; color:#333; margin-bottom:0.25rem; }
+      .level-description { display:block; font-size:0.85rem; color:#666; }
+      .level-button.active .level-label { color:hsl(205,92%,31%); }
+
+      .portal-form label { color:#333; font-weight:600; font-size:0.9rem; margin-bottom:0.5rem; }
+      .portal-form .form-control { border:1px solid #d0d0d0; border-radius:0; padding:0.75rem; font-size:1rem; background-color:#f9f9f9; transition:all 0.2s; }
+      .portal-form .form-control:focus { border-color:hsl(205,92%,31%); outline:none; box-shadow:0 0 0 3px hsla(205,92%,31%,0.15); background-color:#fff; }
+
+      #submit-signin-local, #loa2-validate {
+        background-color:hsl(205,92%,31%);
+        border:none; color:#fff;
+        padding:0.75rem 2rem;
+        font-weight:600; border-radius:0; font-size:1rem;
+        transition:background-color 0.2s;
+        width:100%; margin-bottom:1rem;
+      }
+      #submit-signin-local:hover, #loa2-validate:hover { background-color:hsl(205,92%,25%); }
+      #loa2-validate:disabled { background-color:#ccc; cursor:not-allowed; }
+
+      .portal-form a.btn-default {
+        color:hsl(205,92%,31%);
+        border:1px solid hsl(205,92%,31%);
+        padding:0.75rem 2rem; border-radius:0;
+        text-decoration:none; font-weight:600; font-size:1rem;
+        transition:all 0.2s;
+        display:inline-block; text-align:center; width:100%;
+      }
+      .portal-form a.btn-default:hover { background-color:hsl(205,92%,31%); color:#fff; }
+
+      .validation-summary-valid { display:none !important; }
+
+      #loa2-message.loa2-error { color:#c0392b; font-weight:600; }
+      #loa2-message.loa2-success { color:#1e7e34; font-weight:600; }
+      #loa2-message.loa2-info { color:#333; }
+
+      @media (max-width:768px) {
+        .portal-form { padding:1.5rem; }
+        #local-login-heading { font-size:1.25rem; }
+        .level-toggle { flex-direction:column; gap:0.75rem; }
+        .level-button { padding:1rem; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeLoginCustomization);
+  } else {
+    initializeLoginCustomization();
+  }
+})();
+</script>
+

@@ -1,0 +1,12 @@
+enablerating: false
+enabletracking: false
+excludefromsearch: true
+hiddenfromsitemap: true
+id: 7eaafba2-9052-4e83-a522-451501efefe6
+isroot: true
+name: Page Not Found
+pagetemplateid: e4bd7adc-7554-4b12-830e-45a589910fb9
+parentpageid: 5c0c2f47-c78f-4f60-8db4-b1db872f7fd5
+partialurl: page-not-found
+publishingstateid: 210dd5ba-7625-49d2-99da-2fa9c1eb77f5
+sharedpageconfiguration: false

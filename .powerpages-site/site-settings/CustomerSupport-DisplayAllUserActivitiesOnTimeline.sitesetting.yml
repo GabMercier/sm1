@@ -1,0 +1,4 @@
+description: Enabling this setting will show all customer activity on the portal timeline.
+id: e59a0b54-7ceb-42be-ba74-b92842b35d3e
+name: CustomerSupport/DisplayAllUserActivitiesOnTimeline
+value: false

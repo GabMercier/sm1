@@ -1,0 +1,3 @@
+id: b90221a6-194f-4313-96ec-cf7385d335d5
+name: Authentication/OpenIdConnect/OPENID_1/RegistrationClaimsMapping
+value: vos_nomusage=name

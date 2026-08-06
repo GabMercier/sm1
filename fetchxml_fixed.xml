@@ -1,0 +1,437 @@
+<fetch>
+  <entity name="contact">
+    <attribute name="contactid" />
+    <attribute name="address1_telephone1" />
+    <attribute name="vos_arriveauquebec" />
+    <attribute name="vos_arriveauquebecname" />
+    <attribute name="middlename" />
+    <attribute name="vos_languecommunication" />
+    <attribute name="vos_languecommunicationname" />
+    <attribute name="preferredcontactmethodcode" />
+    <attribute name="preferredcontactmethodcodename" />
+    <attribute name="donotpostalmail" />
+    <attribute name="donotpostalmailname" />
+    <attribute name="donotemail" />
+    <attribute name="donotemailname" />
+    <attribute name="donotphone" />
+    <attribute name="donotphonename" />
+    <attribute name="vos_nomusage" />
+    <attribute name="vos_nomepoux" />
+    <attribute name="mobilephone" />
+    <attribute name="telephone1" />
+    <attribute name="firstname" />
+    <attribute name="lastname" />
+    <attribute name="emailaddress1" />
+    <attribute name="birthdate" />
+    <attribute name="gendercode" />
+    <attribute name="vos_sexebiologique" />
+    <attribute name="vos_sexebiologiquename" />
+    <attribute name="vos_nas" />
+    <attribute name="vos_nationalite" />
+    <attribute name="vos_nationalitename" />
+    <attribute name="vos_doublenationalite" />
+    <attribute name="vos_doublenationalitename" />
+
+    <!-- Address 1 fields (principal address) -->
+    <attribute name="address1_line1" />
+    <attribute name="address1_line2" />
+    <attribute name="address1_line3" />
+    <attribute name="address1_city" />
+    <attribute name="address1_stateorprovince" />
+    <attribute name="address1_postalcode" />
+    <attribute name="address1_country" />
+    <attribute name="address1_addresstypecode" />
+
+    <!-- Address 2 fields (secondary address) -->
+    <attribute name="address2_line1" />
+    <attribute name="address2_line2" />
+    <attribute name="address2_line3" />
+    <attribute name="address2_city" />
+    <attribute name="address2_stateorprovince" />
+    <attribute name="address2_postalcode" />
+    <attribute name="address2_country" />
+    <attribute name="address2_addresstypecode" />
+
+    <filter type="and">
+      <condition attribute="contactid" operator="eq" value="@{triggerBody()['text']}" />
+    </filter>
+
+    <link-entity name="adx_externalidentity" from="adx_contactid" to="contactid" alias="adx_contact_externalidentity" link-type="outer">
+      <attribute name="adx_externalidentityid" />
+      <attribute name="adx_identityprovidername" />
+    </link-entity>
+
+    <!-- Addresses
+    <link-entity name="customeraddress" from="parentid" to="contactid" alias="Contact_CustomerAddress" link-type="outer">
+      <attribute name="customeraddressid" />
+      <attribute name="line1" />
+      <attribute name="line2" />
+      <attribute name="city" />
+      <attribute name="stateorprovince" />
+      <attribute name="postalcode" />
+      <attribute name="country" />
+      <attribute name="addressnumber" />
+    </link-entity> -->
+
+    <!-- THIS contact's MembreFamille record (to get famille ID) -->
+    <link-entity name="vos_membrefamille" from="vos_contact" to="contactid" alias="vos_MembreFamille_Contact" link-type="outer">
+      <attribute name="vos_membrefamilleid" />
+      <attribute name="vos_famille" />
+      <attribute name="vos_roledanslafamille" />
+      <attribute name="vos_representantfamilial" />
+      <attribute name="vos_consentement" />
+
+      <!-- Get the Famille -->
+      <link-entity name="vos_famille" from="vos_familleid" to="vos_famille" alias="Famille" link-type="outer">
+        <attribute name="vos_familleid" />
+        <attribute name="vos_codefamille" />
+
+        <!-- Get ALL MembreFamille records for this famille -->
+        <link-entity name="vos_membrefamille" from="vos_famille" to="vos_familleid" alias="AllMembreFamille" link-type="outer">
+          <attribute name="vos_membrefamilleid" />
+          <attribute name="vos_roledanslafamille" />
+          <attribute name="vos_representantfamilial" />
+
+          <!-- Get each family member's contact data -->
+          <link-entity name="contact" from="contactid" to="vos_contact" alias="FamilyMemberContact" link-type="outer">
+            <attribute name="contactid" />
+            <attribute name="vos_arriveauquebec" />
+            <attribute name="vos_arriveauquebecname" />
+            <attribute name="middlename" />
+            <attribute name="vos_languecommunication" />
+            <attribute name="vos_languecommunicationname" />
+            <attribute name="preferredcontactmethodcode" />
+            <attribute name="preferredcontactmethodcodename" />
+            <attribute name="donotpostalmail" />
+            <attribute name="donotpostalmailname" />
+            <attribute name="donotemail" />
+            <attribute name="donotemailname" />
+            <attribute name="donotphone" />
+            <attribute name="donotphonename" />
+            <attribute name="vos_nomusage" />
+            <attribute name="vos_nomepoux" />
+            <attribute name="firstname" />
+            <attribute name="lastname" />
+            <attribute name="emailaddress1" />
+            <attribute name="birthdate" />
+            <attribute name="gendercode" />
+            <attribute name="vos_sexebiologique" />
+            <attribute name="vos_sexebiologiquename" />
+            <attribute name="vos_nas" />
+            <attribute name="vos_nationalite" />
+            <attribute name="vos_nationalitename" />
+            <attribute name="vos_doublenationalite" />
+            <attribute name="vos_doublenationalitename" />
+            <attribute name="mobilephone" />
+            <attribute name="telephone1" />
+
+            <!-- Address 1 fields (principal address) -->
+            <attribute name="address1_line1" />
+            <attribute name="address1_line2" />
+            <attribute name="address1_line3" />
+            <attribute name="address1_city" />
+            <attribute name="address1_stateorprovince" />
+            <attribute name="address1_postalcode" />
+            <attribute name="address1_country" />
+            <attribute name="address1_addresstypecode" />
+
+            <!-- Address 2 fields (secondary address) -->
+            <attribute name="address2_line1" />
+            <attribute name="address2_line2" />
+            <attribute name="address2_line3" />
+            <attribute name="address2_city" />
+            <attribute name="address2_stateorprovince" />
+            <attribute name="address2_postalcode" />
+            <attribute name="address2_country" />
+            <attribute name="address2_addresstypecode" />
+          </link-entity>
+        </link-entity>
+      </link-entity>
+    </link-entity>
+
+    <!-- Couvertures for this contact -->
+    <link-entity name="vos_couverture" from="vos_contact" to="contactid" alias="vos_couverture_Contact" link-type="outer">
+      <attribute name="vos_couvertureid" />
+      <attribute name="vos_carteramqassociee" />
+      <attribute name="vos_carteramqassocieename" />
+      <attribute name="vos_contact" />
+      <attribute name="vos_contactname" />
+      <attribute name="vos_dateadmissibilite" />
+      <attribute name="vos_entreevigueurcouverture_calc" />
+      <attribute name="vos_demandeassociee" />
+      <attribute name="vos_demandeassocieename" />
+      <attribute name="owningbusinessunit" />
+      <attribute name="owningbusinessunitname" />
+      <attribute name="vos_delaidecarence" />
+      <attribute name="overriddencreatedon" />
+      <attribute name="vos_identifiantcouverture" />
+      <attribute name="statuscode" />
+      <attribute name="statuscodename" />
+      <attribute name="vos_typedecouverture" />
+      <attribute name="vos_typedecouverturename" />
+      <attribute name="statecode" />
+      <attribute name="statecodename" />
+    </link-entity>
+
+    <!-- Active Incident/Demande for this contact as rep (vos_contactresponsable) -->
+    <link-entity name="incident" from="vos_contactresponsable" to="contactid" alias="ActiveIncident" link-type="outer">
+      <attribute name="incidentid" />
+      <attribute name="ticketnumber" />
+      <attribute name="title" />
+      <attribute name="statuscode" />
+      <attribute name="statecode" />
+      <attribute name="createdon" />
+      <attribute name="casetypecode" />
+      <attribute name="customerid" />
+
+      <!-- Documents for incidents where user is responsible -->
+      <link-entity name="vos_document" from="vos_demandeassociee" to="incidentid" alias="DemandeDocument" link-type="outer">
+        <attribute name="vos_documentid" />
+        <attribute name="vos_contactproprietaire" />
+        <attribute name="vos_demandeassociee" />
+        <attribute name="createdon" />
+        <attribute name="vos_nodoc" />
+        <attribute name="vos_fichier_name" />
+        <attribute name="statuscode" />
+        <attribute name="statecode" />
+        <attribute name="vos_typededocument" />
+        <attribute name="vos_statutvaliditedocument" />
+        <attribute name="vos_ai_matchscore" />
+        <attribute name="vos_ai_explanation" />
+      </link-entity>
+    </link-entity>
+
+    <!-- Active Incident/Demande for this contact as client (customerid) -->
+    <link-entity name="incident" from="customerid" to="contactid" alias="CustomerIncident" link-type="outer">
+      <attribute name="incidentid" />
+      <attribute name="ticketnumber" />
+      <attribute name="title" />
+      <attribute name="statuscode" />
+      <attribute name="statecode" />
+      <attribute name="createdon" />
+      <attribute name="casetypecode" />
+      <attribute name="customerid" />
+    </link-entity>
+
+  </entity>
+</fetch>
+
+
+
+
+
+<fetch>
+  <entity name="contact">
+    <attribute name="contactid" />
+    <attribute name="address1_telephone1" />
+    <attribute name="vos_arriveauquebec" />
+    <attribute name="vos_arriveauquebecname" />
+    <attribute name="middlename" />
+    <attribute name="vos_languecommunication" />
+    <attribute name="vos_languecommunicationname" />
+    <attribute name="preferredcontactmethodcode" />
+    <attribute name="preferredcontactmethodcodename" />
+    <attribute name="donotpostalmail" />
+    <attribute name="donotpostalmailname" />
+    <attribute name="donotemail" />
+    <attribute name="donotemailname" />
+    <attribute name="donotphone" />
+    <attribute name="donotphonename" />
+    <attribute name="vos_nomusage" />
+    <attribute name="vos_nomepoux" />
+    <attribute name="mobilephone" />
+    <attribute name="telephone1" />
+    <attribute name="firstname" />
+    <attribute name="lastname" />
+    <attribute name="emailaddress1" />
+    <attribute name="birthdate" />
+    <attribute name="gendercode" />
+    <attribute name="vos_sexebiologique" />
+    <attribute name="vos_sexebiologiquename" />
+    <attribute name="vos_nas" />
+    <attribute name="vos_nationalite" />
+    <attribute name="vos_nationalitename" />
+    <attribute name="vos_doublenationalite" />
+    <attribute name="vos_doublenationalitename" />
+    
+    <!-- Address 1 fields (principal address) -->
+    <attribute name="address1_line1" />
+    <attribute name="address1_line2" />
+    <attribute name="address1_line3" />
+    <attribute name="address1_city" />
+    <attribute name="address1_stateorprovince" />
+    <attribute name="address1_postalcode" />
+    <attribute name="address1_country" />
+    <attribute name="address1_addresstypecode" />
+    
+    <!-- Address 2 fields (secondary address) -->
+    <attribute name="address2_line1" />
+    <attribute name="address2_line2" />
+    <attribute name="address2_line3" />
+    <attribute name="address2_city" />
+    <attribute name="address2_stateorprovince" />
+    <attribute name="address2_postalcode" />
+    <attribute name="address2_country" />
+    <attribute name="address2_addresstypecode" />
+    
+    <filter type="and">
+      <condition attribute="contactid" operator="eq" value="@{triggerBody()['text']}" />
+    </filter>
+    		<link-entity name="adx_externalidentity" from="adx_contactid" to="contactid" alias="adx_contact_externalidentity" link-type="outer">
+			<attribute name="adx_externalidentityid" />
+			<attribute name="adx_identityprovidername" />
+		</link-entity>
+    <!-- Addresses
+    <link-entity name="customeraddress" from="parentid" to="contactid" alias="Contact_CustomerAddress" link-type="outer">
+      <attribute name="customeraddressid" />
+      <attribute name="line1" />
+      <attribute name="line2" />
+      <attribute name="city" />
+      <attribute name="stateorprovince" />
+      <attribute name="postalcode" />
+      <attribute name="country" />
+      <attribute name="addressnumber" />
+    </link-entity> -->
+
+    <!-- THIS contact's MembreFamille record (to get famille ID) -->
+    <link-entity name="vos_membrefamille" from="vos_contact" to="contactid" alias="vos_MembreFamille_Contact" link-type="outer">
+      <attribute name="vos_membrefamilleid" />
+      <attribute name="vos_famille" />
+      <attribute name="vos_roledanslafamille" />
+      <attribute name="vos_representantfamilial" />
+ <attribute name="vos_consentement" />
+      
+      <!-- Get the Famille -->
+      <link-entity name="vos_famille" from="vos_familleid" to="vos_famille" alias="Famille" link-type="outer">
+        <attribute name="vos_familleid" />
+        <attribute name="vos_codefamille" />
+        
+        <!-- Get ALL MembreFamille records for this famille -->
+        <link-entity name="vos_membrefamille" from="vos_famille" to="vos_familleid" alias="AllMembreFamille" link-type="outer">
+          <attribute name="vos_membrefamilleid" />
+          <attribute name="vos_roledanslafamille" />
+          <attribute name="vos_representantfamilial" />
+          
+          <!-- Get each family member's contact data -->
+          <link-entity name="contact" from="contactid" to="vos_contact" alias="FamilyMemberContact" link-type="outer">
+ <attribute name="contactid" />
+<attribute name="vos_arriveauquebec" />
+<attribute name="vos_arriveauquebecname" />
+<attribute name="middlename" />
+<attribute name="vos_languecommunication" />
+<attribute name="vos_languecommunicationname" />
+<attribute name="preferredcontactmethodcode" />
+<attribute name="preferredcontactmethodcodename" />
+<attribute name="donotpostalmail" />
+<attribute name="donotpostalmailname" />
+<attribute name="donotemail" />
+<attribute name="donotemailname" />
+<attribute name="donotphone" />
+<attribute name="donotphonename" />
+<attribute name="vos_nomusage" />
+<attribute name="vos_nomepoux" />
+    <attribute name="firstname" />
+    <attribute name="lastname" />
+    <attribute name="emailaddress1" />
+    <attribute name="birthdate" />
+    <attribute name="gendercode" />
+    <attribute name="vos_sexebiologique" />
+<attribute name="vos_sexebiologiquename" />
+    <attribute name="vos_nas" />
+    <attribute name="vos_nationalite" />
+<attribute name="vos_nationalitename" />
+    <attribute name="vos_doublenationalite" />
+<attribute name="vos_doublenationalitename" />
+
+<attribute name="mobilephone" />
+    <attribute name="telephone1" />
+
+    <!-- Address 1 fields (principal address) -->
+    <attribute name="address1_line1" />
+    <attribute name="address1_line2" />
+    <attribute name="address1_line3" />
+    <attribute name="address1_city" />
+    <attribute name="address1_stateorprovince" />
+    <attribute name="address1_postalcode" />
+    <attribute name="address1_country" />
+    <attribute name="address1_addresstypecode" />
+    
+    <!-- Address 2 fields (secondary address) -->
+    <attribute name="address2_line1" />
+    <attribute name="address2_line2" />
+    <attribute name="address2_line3" />
+    <attribute name="address2_city" />
+    <attribute name="address2_stateorprovince" />
+    <attribute name="address2_postalcode" />
+    <attribute name="address2_country" />
+    <attribute name="address2_addresstypecode" />
+          </link-entity>
+        </link-entity>
+      </link-entity>
+    </link-entity>
+
+<!-- Couvertures for this contact -->
+<link-entity name="vos_couverture" from="vos_contact" to="contactid" alias="vos_couverture_Contact" link-type="outer">
+  <attribute name="vos_couvertureid" />
+  <attribute name="vos_carteramqassociee" />
+  <attribute name="vos_carteramqassocieename" />
+  <attribute name="vos_contact" />
+  <attribute name="vos_contactname" />
+  <attribute name="vos_dateadmissibilite" />
+  <attribute name="vos_entreevigueurcouverture_calc" />
+  <attribute name="vos_demandeassociee" />
+  <attribute name="vos_demandeassocieename" />
+  <attribute name="owningbusinessunit" />
+  <attribute name="owningbusinessunitname" />
+  <attribute name="vos_delaidecarence" />
+  <attribute name="overriddencreatedon" />
+  <attribute name="vos_identifiantcouverture" />
+  <attribute name="statuscode" />
+  <attribute name="statuscodename" />
+  <attribute name="vos_typedecouverture" />
+  <attribute name="vos_typedecouverturename" />
+  <attribute name="statecode" />
+  <attribute name="statecodename" />
+</link-entity>
+    
+    <!-- Active Incident/Demande for this contact as rep-->
+    <link-entity name="incident" from="vos_contactresponsable" to="contactid" alias="ActiveIncident" link-type="outer">
+      <attribute name="incidentid" />
+      <attribute name="ticketnumber" />
+      <attribute name="title" />
+      <attribute name="statuscode" />
+      <attribute name="statecode" />
+      <attribute name="createdon" />
+      <attribute name="casetypecode" />
+
+    <!-- Active Incident/Demande for this contact as client-->
+    <link-entity name="incident" from="customerid" to="contactid" alias="CustomerIncident" link-type="outer">
+      <attribute name="incidentid" />
+      <attribute name="ticketnumber" />
+      <attribute name="title" />
+      <attribute name="statuscode" />
+      <attribute name="statecode" />
+      <attribute name="createdon" />
+      <attribute name="casetypecode" />
+
+
+
+      
+      <!-- Documents ONLY for this active demande -->
+<link-entity name="vos_document" from="vos_demandeassociee" to="incidentid" alias="DemandeDocument" link-type="outer">
+  <attribute name="vos_documentid" />
+  <attribute name="vos_contactproprietaire" />
+  <attribute name="vos_demandeassociee" /> 
+  <attribute name="createdon" />
+  <attribute name="vos_nodoc" />
+  <attribute name="vos_fichier_name" />
+  <attribute name="statuscode" />
+  <attribute name="statecode" />
+  <attribute name="vos_typededocument" />
+  <attribute name="vos_statutvaliditedocument" />
+  <attribute name="vos_ai_matchscore" />
+  <attribute name="vos_ai_explanation" />
+</link-entity>
+    </link-entity>
+  </entity>
+</fetch>

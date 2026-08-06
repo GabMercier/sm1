@@ -1,0 +1,9 @@
+adx_CloudFlowConsumer_adx_webrole:
+- bd4ce536-ff2e-4e2a-93ae-d810900494b5
+- fcc81bfa-3f4b-4df0-988e-a8ae630a42f1
+flowapiurl: /_api/cloudflow/v1.0/trigger/be44442c-21dc-f011-8406-7ced8ddfd253
+flowtriggerurl: ''
+id: d6ffb6f2-2bdc-f011-8406-7ced8ddfd253
+metadata: ''
+name: Web - Get card file content
+processid: be44442c-21dc-f011-8406-7ced8ddfd253

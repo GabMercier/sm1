@@ -1,0 +1,4 @@
+description: Determines if faceted search is used for this portal.
+id: 4e075498-9390-4709-a9a8-687602f5fc38
+name: Search/FacetedView
+value: True

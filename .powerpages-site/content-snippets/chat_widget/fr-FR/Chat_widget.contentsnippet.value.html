@@ -1,0 +1,51 @@
+<script>
+  function lcw() {
+    const buttonWidth = "230px";
+    const iconSize = "60px";
+    const textMaxWidth = "230px";
+
+    return {
+      chatButtonProps: {
+        styleProps: {
+          generalStyleProps: {
+            width: buttonWidth,
+            maxWidth: buttonWidth
+          },
+          iconStyleProps: {
+            width: iconSize,
+            height: iconSize,
+            minWidth: iconSize,
+            minHeight: iconSize,
+            flexShrink: 0,
+            borderRadius: "9999px",
+            overflow: "hidden"
+          },
+          iconImageStyleProps: {
+            width: "100%",
+            height: "100%",
+            objectFit: "cover"
+          },
+          textContainerStyleProps: {
+            width: textMaxWidth,
+            maxWidth: textMaxWidth,
+            flex: "1 1 auto",
+            minWidth: 0
+          },
+          titleStyleProps: {
+            maxWidth: textMaxWidth,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap"
+          },
+          subtitleStyleProps: {
+            maxWidth: textMaxWidth,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap"
+          }
+        }
+      }
+    };
+  }
+</script>
+<script v2 id="Microsoft_Omnichannel_LCWidget" src="https://oc-cdn-public.azureedge.net/livechatwidget/scripts/LiveChatBootstrapper.js" data-app-id="aa3b26c6-50cf-4fd4-949e-e882131d3f10" data-lcw-version="prod" data-org-id="f8f97e0d-96c5-f011-89f5-6045bd5bd6f7" data-org-url="https://m-f8f97e0d-96c5-f011-89f5-6045bd5bd6f7.ca.omnichannelengagementhub.com" data-customization-callback="lcw" async onerror="(function(el){el.parentNode.removeChild(el);var s=document.createElement('script');s.src='https://ocprodpubliccangs.blob.core.windows.net/livechatwidget/scripts/LiveChatBootstrapper.js';s.setAttribute('id','Microsoft_Omnichannel_LCWidget');s.setAttribute('data-app-id','aa3b26c6-50cf-4fd4-949e-e882131d3f10');s.setAttribute('data-lcw-version','prod');s.setAttribute('data-org-id','f8f97e0d-96c5-f011-89f5-6045bd5bd6f7');s.setAttribute('data-org-url','https://m-f8f97e0d-96c5-f011-89f5-6045bd5bd6f7.ca.omnichannelengagementhub.com');s.setAttribute('data-customization-callback','lcw');s.async=true;document.body.appendChild(s);})(this);"></script>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/powerpages.config.json",
+  "siteName": "Prototype",
+  "compiledPath": "dist",
+  "defaultLandingPage": "index.html",
+  "bundleFilePatterns": [
+    "index-*.js",
+    "index-*.css"
+  ],
+  "includeSource": true,
+  "sourceExcludePatterns": [
+    "node_modules/**",
+    "dist/**",
+    "temp-download/**",
+    ".git/**"
+  ]
+}
